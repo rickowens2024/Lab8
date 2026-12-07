@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" viewBox="0 0 1110 690" width="1110" height="690" font-family="Consolas, 'Courier New', monospace" font-size="12">
+  <rect width="1110" height="690" fill="#ffffff"/>
+  <text x="555" y="22" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="bold">Діаграма класів: патерн «Декоратор» для класу «Масив чисел»</text>
+
+  <defs>
+    <style>
+      text { white-space: pre; }
+      .box { fill: #fffbe6; stroke: #333; stroke-width: 1.2; }
+      .iface { fill: #e8f1fb; stroke: #333; stroke-width: 1.2; }
+      .abs { fill: #eef7ea; stroke: #333; stroke-width: 1.2; }
+      .client { fill: #f3f3f3; stroke: #333; stroke-width: 1.2; }
+      .sep { stroke: #333; stroke-width: 1; }
+      .title { font-weight: bold; font-size: 13px; }
+      .stereo { font-size: 11px; fill: #444; }
+      .line { stroke: #333; stroke-width: 1.2; fill: none; }
+      .dashed { stroke-dasharray: 6 4; }
+      .lbl { font-family: 'Segoe UI', Arial, sans-serif; font-size: 11px; fill: #333; }
+    </style>
+  </defs>
+
+  <!-- ===== Form1 (Client) ===== -->
+  <rect class="client" x="40" y="40" width="230" height="104"/>
+  <text class="stereo" x="155" y="56" text-anchor="middle">«client»</text>
+  <text class="title" x="155" y="72" text-anchor="middle">Form1</text>
+  <line class="sep" x1="40" y1="80" x2="270" y2="80"/>
+  <line class="sep" x1="40" y1="92" x2="270" y2="92"/>
+  <text x="48" y="108">-btnShow_Click()</text>
+  <text x="48" y="124">-btnRandom_Click()</text>
+  <text x="48" y="140">-TryParseNumbers(...)</text>
+
+  <!-- ===== INumberArray ===== -->
+  <rect class="iface" x="410" y="40" width="300" height="110"/>
+  <text class="stereo" x="560" y="56" text-anchor="middle">«interface»</text>
+  <text class="title" x="560" y="72" text-anchor="middle">INumberArray</text>
+  <line class="sep" x1="410" y1="80" x2="710" y2="80"/>
+  <line class="sep" x1="410" y1="92" x2="710" y2="92"/>
+  <text x="418" y="108">+GetValues(): int[]</text>
+  <text x="418" y="124">+Display(): string</text>
+  <text x="418" y="140">+GetDescription(): string</text>
+
+  <!-- Form1 ..> INumberArray -->
+  <line class="line dashed" x1="270" y1="92" x2="408" y2="92"/>
+  <polyline class="line" points="396,86 408,92 396,98"/>
+  <text class="lbl" x="339" y="85" text-anchor="middle">«use»</text>
+
+  <!-- ===== NumberArray ===== -->
+  <rect class="box" x="80" y="240" width="300" height="138"/>
+  <text class="stereo" x="230" y="256" text-anchor="middle">ConcreteComponent</text>
+  <text class="title" x="230" y="272" text-anchor="middle">NumberArray</text>
+  <line class="sep" x1="80" y1="280" x2="380" y2="280"/>
+  <text x="88" y="296">-values: int[]</text>
+  <line class="sep" x1="80" y1="304" x2="380" y2="304"/>
+  <text x="88" y="320">+NumberArray(values: IEnumerable&lt;int&gt;)</text>
+  <text x="88" y="336">+GetValues(): int[]</text>
+  <text x="88" y="352">+Display(): string</text>
+  <text x="88" y="368">+GetDescription(): string</text>
+
+  <!-- ===== ArrayDecorator ===== -->
+  <rect class="abs" x="700" y="240" width="320" height="154"/>
+  <text class="stereo" x="860" y="256" text-anchor="middle">«abstract» Decorator</text>
+  <text class="title" x="860" y="272" text-anchor="middle" font-style="italic">ArrayDecorator</text>
+  <line class="sep" x1="700" y1="280" x2="1020" y2="280"/>
+  <text x="708" y="296">#wrapped: INumberArray</text>
+  <line class="sep" x1="700" y1="304" x2="1020" y2="304"/>
+  <text x="708" y="320">#ArrayDecorator(wrapped: INumberArray)</text>
+  <text x="708" y="336">+GetValues(): int[]         «virtual»</text>
+  <text x="708" y="352">+Display(): string          «virtual»</text>
+  <text x="708" y="368">+GetDescription(): string   «virtual»</text>
+  <text class="lbl" x="708" y="386" font-style="italic">return wrapped.Display();</text>
+
+  <!-- realization NumberArray ..|> INumberArray -->
+  <polyline class="line dashed" points="230,240 230,195 520,195 520,164"/>
+  <polygon points="520,150 512,164 528,164" fill="#fff" stroke="#333" stroke-width="1.2"/>
+
+  <!-- realization ArrayDecorator ..|> INumberArray -->
+  <polyline class="line dashed" points="860,240 860,195 600,195 600,164"/>
+  <polygon points="600,150 592,164 608,164" fill="#fff" stroke="#333" stroke-width="1.2"/>
+  <text class="lbl" x="560" y="186" text-anchor="middle">реалізує</text>
+
+  <!-- aggregation ArrayDecorator o-> INumberArray -->
+  <polygon points="980,240 974,229 980,218 986,229" fill="#fff" stroke="#333" stroke-width="1.2"/>
+  <polyline class="line" points="980,218 980,110 712,110"/>
+  <polyline class="line" points="724,104 712,110 724,116"/>
+  <text class="lbl" x="845" y="103" text-anchor="middle">wrapped (обгорнутий об'єкт)</text>
+  <text class="lbl" x="724" y="128">1</text>
+
+  <!-- ===== Concrete decorators ===== -->
+  <!-- SortDecorator -->
+  <rect class="box" x="20" y="490" width="250" height="138"/>
+  <text class="stereo" x="145" y="506" text-anchor="middle">ConcreteDecorator</text>
+  <text class="title" x="145" y="522" text-anchor="middle">SortDecorator</text>
+  <line class="sep" x1="20" y1="530" x2="270" y2="530"/>
+  <text x="28" y="546">-descending: bool</text>
+  <line class="sep" x1="20" y1="554" x2="270" y2="554"/>
+  <text x="28" y="570">+SortDecorator(wrapped,</text>
+  <text x="28" y="586">               descending)</text>
+  <text x="28" y="602">+GetValues(): int[]</text>
+  <text x="28" y="618">+Display(): string</text>
+
+  <!-- StatisticsDecorator -->
+  <rect class="box" x="290" y="490" width="250" height="122"/>
+  <text class="stereo" x="415" y="506" text-anchor="middle">ConcreteDecorator</text>
+  <text class="title" x="415" y="522" text-anchor="middle">StatisticsDecorator</text>
+  <line class="sep" x1="290" y1="530" x2="540" y2="530"/>
+  <line class="sep" x1="290" y1="542" x2="540" y2="542"/>
+  <text x="298" y="558">+StatisticsDecorator(wrapped)</text>
+  <text x="298" y="574">+Display(): string</text>
+  <text x="298" y="590">-BuildStatistics(data: int[])</text>
+  <text x="298" y="606">             : string</text>
+
+  <!-- ConsoleOutputDecorator -->
+  <rect class="box" x="560" y="490" width="250" height="90"/>
+  <text class="stereo" x="685" y="506" text-anchor="middle">ConcreteDecorator</text>
+  <text class="title" x="685" y="522" text-anchor="middle">ConsoleOutputDecorator</text>
+  <line class="sep" x1="560" y1="530" x2="810" y2="530"/>
+  <line class="sep" x1="560" y1="542" x2="810" y2="542"/>
+  <text x="568" y="558">+ConsoleOutputDecorator(wrapped)</text>
+  <text x="568" y="574">+Display(): string</text>
+
+  <!-- VisualOutputDecorator -->
+  <rect class="box" x="830" y="490" width="260" height="154"/>
+  <text class="stereo" x="960" y="506" text-anchor="middle">ConcreteDecorator</text>
+  <text class="title" x="960" y="522" text-anchor="middle">VisualOutputDecorator</text>
+  <line class="sep" x1="830" y1="530" x2="1090" y2="530"/>
+  <text x="838" y="546">-textBox: TextBox</text>
+  <text x="838" y="562">-chart: PictureBox</text>
+  <line class="sep" x1="830" y1="570" x2="1090" y2="570"/>
+  <text x="838" y="586">+VisualOutputDecorator(wrapped,</text>
+  <text x="838" y="602">          textBox, chart)</text>
+  <text x="838" y="618">+Display(): string</text>
+  <text x="838" y="634">-DrawChart(data: int[])</text>
+
+  <!-- generalization: decorators extend ArrayDecorator -->
+  <polyline class="line" points="145,490 145,450 960,450 960,490"/>
+  <line class="line" x1="415" y1="450" x2="415" y2="490"/>
+  <line class="line" x1="685" y1="450" x2="685" y2="490"/>
+  <line class="line" x1="860" y1="450" x2="860" y2="408"/>
+  <polygon points="860,394 852,408 868,408" fill="#fff" stroke="#333" stroke-width="1.2"/>
+  <text class="lbl" x="870" y="438">успадковують</text>
+
+  <!-- legend -->
+  <text class="lbl" x="20" y="660">Клієнт (Form1) будує ланцюжок: new VisualOutputDecorator(new ConsoleOutputDecorator(new StatisticsDecorator(new SortDecorator(new NumberArray(...)))))</text>
+  <text class="lbl" x="20" y="675">і викликає лише INumberArray.Display() — кожен декоратор викликає wrapped.Display() і додає свою поведінку.</text>
+</svg>
